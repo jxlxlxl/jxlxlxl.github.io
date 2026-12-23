@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoannaLi.com</title>
+<meta name="claude:search" content="A personal portfolio website for Joanna Li with an intro, about section, experience carousel, projects and contact links. The background is a softly glowing grid that drifts and bends around the cursor like a gravity well, with twinkling stars. Clean typography with a serif name, highlighted keywords and small pixel-art details such as a floating cloud and a peeking cat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3ff,#101a3a);
+--ink:light-dark(#141824,#eef1f8);
+--soft:light-dark(#525b78,#aab4d4);
+--card:light-dark(#fffffff0,#17224aee);
+--line:light-dark(#d5ddf3,#2c3a6b);
+--acc:light-dark(#3557e0,#9fb4ff);
+--grid:light-dark(#4a63c9,#9aadff);
+--u1:#8ea6ff;--u2:#f2cd6e;--u3:#93cfae;--u4:#c4adf3;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05}
+p{margin:0 0 14px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.px{shape-rendering:crispEdges;display:block}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.nav{max-width:1040px;margin:0 auto;padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:400 26px "Instrument Serif",serif;text-decoration:none}
+.logo svg{width:18px;height:18px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav ul a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft)}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink);outline:none}
+nav ul a.cta{color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+
+section{padding:clamp(56px,9vw,120px) max(5vw,16px)}
+.col{max-width:760px;margin:0 auto}
+.wide{max-width:1040px;margin:0 auto}
+
+/* hero */
+#home{min-height:calc(100vh - 70px);display:grid;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--soft);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 0 #3ccf7a88;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #3ccf7a00}100%{box-shadow:0 0 0 0 #3ccf7a00}}
+.hello{display:flex;align-items:center;gap:16px;margin:36px 0 18px;font-size:22px;font-weight:500}
+.ava{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--acc) 14%,var(--bg));display:grid;place-items:center;overflow:hidden}
+.ava svg{width:40px;height:40px}
+.hello b{font-weight:500;color:var(--acc)}
+h1{font-size:clamp(44px,7.4vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1.04}
+h1 em,.kw{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+h1 em{font-size:1.08em}
+.about .kw{font-size:1.2em;line-height:1}
+.k1{text-decoration-color:var(--u1)}.k2{text-decoration-color:var(--u2)}.k3{text-decoration-color:var(--u3)}.k4{text-decoration-color:var(--u4)}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--soft);margin-top:26px;max-width:36em}
+.btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.ghost{color:var(--ink)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:2px solid var(--acc);outline-offset:3px}
+.cloud{position:absolute;right:max(4vw,8px);top:14%;width:clamp(70px,9vw,120px);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-14px,10px)}}
+.down{position:absolute;left:50%;bottom:28px;translate:-50% 0;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--soft);text-decoration:none;animation:bounce 2.4s infinite}
+@keyframes bounce{50%{transform:translateY(6px)}}
+
+/* section heads */
+.label{font:400 24px Gaegu,cursive;color:var(--soft);display:flex;align-items:center;gap:8px}
+.label svg{width:14px;height:14px}
+h2{font:400 clamp(40px,6vw,60px) "Instrument Serif",serif;letter-spacing:-.01em;margin:2px 0 28px}
+h2 i{color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+.about p{color:var(--soft)}.about p b{color:var(--ink);font-weight:600}
+dl{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font:400 20px Gaegu,cursive;color:var(--soft);line-height:1.2}
+dd{margin:0;font-weight:500}
+
+/* experience carousel */
+.arrows{display:flex;gap:10px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.arrows button:hover,.arrows button:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.job{flex:0 0 min(400px,86%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,transform .2s}
+.job:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-3px)}
+.jh{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.mark{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:400 24px "Instrument Serif",serif;color:#141824}
+.job h3{font-size:18px;font-weight:600;line-height:1.3}
+.org{color:var(--acc);font-weight:500;font-size:15px}
+.meta{font-size:14px;color:var(--soft);margin-bottom:12px}
+.job ul{margin:0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.job li{margin-bottom:6px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,transform .2s}
+.proj:hover,.proj:focus-visible{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-3px);outline:none}
+.thumb{height:150px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.thumb svg{width:64px;height:64px}
+.pb{padding:20px 22px 22px}
+.pb h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.pb p{color:var(--soft);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+
+/* awards */
+.awards{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.awards li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.yr{font:400 34px "Instrument Serif",serif;color:var(--acc);line-height:1}
+.aw b{display:block;font-weight:600;font-size:18px}
+.aw small{font:400 20px Gaegu,cursive;color:var(--soft)}
+.plinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.plinks a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+.plinks a:first-child{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.plinks a:hover,.plinks a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.proj.soon{border-style:dashed;justify-content:center;background:none}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--soft)}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a,.links button{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.links a:hover,.links button:hover,.links a:focus-visible,.links button:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.sample{font-size:13px;color:var(--soft);margin-top:34px}
+footer{text-align:center;padding:30px 16px 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer span{font:400 20px Gaegu,cursive}
+
+/* side dots + cat */
+.dots{position:fixed;right:22px;top:50%;translate:0 -50%;display:grid;gap:14px;z-index:5}
+.dots a{display:block;width:6px;height:6px;border-radius:3px;background:var(--line);transition:height .3s,background .3s}
+.dots a.on{height:24px;background:var(--acc)}
+.cat{position:fixed;left:18px;bottom:0;width:54px;z-index:6;cursor:pointer;transition:transform .3s}
+.cat:hover{transform:translateY(-6px)}
+.cat .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.meow{position:fixed;left:70px;bottom:46px;font:700 18px Gaegu,cursive;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 10px;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
+.meow.show{opacity:1}
+
+@media(max-width:760px){
+ .about{grid-template-columns:minmax(0,1fr)}
+ .dots{display:none}
+ .cloud{top:4%;opacity:.8}
+ nav ul a{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav aria-label="Main"><div class="nav">
+ <a class="logo" href="#home"><span data-px="star" data-c="acc"></span>Joanna Li</a>
+ <ul>
+  <li><a href="#about">About</a></li>
+  <li><a href="#experience">Experience</a></li>
+  <li><a href="#awards">Awards</a></li>
+  <li><a href="#projects">Projects</a></li>
+  <li><a class="cta" href="#contact">Contact</a></li>
+ </ul>
+</div></nav>
+
+<main>
+<section id="home">
+ <span class="cloud" data-px="cloud" aria-hidden="true"></span>
+ <div class="col">
+  <span class="pill"><span class="dot"></span>Currently researching type 2 diabetes with an Emory University professor</span>
+  <div class="hello"><span class="ava" data-px="face"></span><span>Hi, I'm <b>Joanna.</b></span></div>
+  <h1>Student researcher exploring the science of <em class="k1">health</em> and the <em class="k3">people</em> it serves.</h1>
+  <p class="lede">I'm a high school junior who loves biomedical research, public health and a good debate. Outside the lab, you'll usually find me teaching kids to paint, tutoring Chinese or building something new.</p>
+  <div class="btns">
+   <a class="btn main" href="#experience">View experience <span aria-hidden="true">→</span></a>
+   <a class="btn ghost" href="#about">About me</a>
+  </div>
+ </div>
+ <a class="down" href="#about" aria-label="Scroll to about">↓</a>
+</section>
+
+<section id="about">
+ <div class="wide">
+  <span class="label"><span data-px="spark" data-c="u2"></span>nice to meet you</span>
+  <h2>About <i>me</i></h2>
+  <div class="about">
+   <div>
+    <p>I'm Joanna, a high school student who loves working where <span class="kw k1">science</span>, <span class="kw k2">health</span> and <span class="kw k4">people</span> meet. I'm especially curious about how diseases like type 2 diabetes work at the cellular level, and how social and economic factors shape who gets access to care.</p>
+    <p>I've spent my time in <b>research labs</b>, on the <b>debate stage</b> and in <b>student government</b>, and I like being the person who keeps a team organised and moving forward.</p>
+    <p>Outside of that, I teach kids to work with clay and paint, tutor Chinese, and build small projects like a study app with a pixel bunny.</p>
+   </div>
+   <dl id="facts"></dl>
+  </div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="wide">
+  <div class="top">
+   <div><span class="label"><span data-px="spark" data-c="u3"></span>selected roles</span><h2>Experience</h2></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
+  </div>
+  <div class="track" id="jobs" tabindex="0" aria-label="Experience"></div>
+ </div>
+</section>
+
+<section id="awards">
+ <div class="wide">
+  <span class="label"><span data-px="spark" data-c="u2"></span>recognition</span>
+  <h2>Awards & <i>honours</i></h2>
+  <ol class="awards" id="awards-list"></ol>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wide">
+  <span class="label"><span data-px="spark" data-c="u4"></span>things i've made</span>
+  <h2>Projects</h2>
+  <div class="grid" id="projs"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="col contact">
+  <span class="label" style="justify-content:center"><span data-px="spark" data-c="u1"></span>say hello</span>
+  <h2>Let's <i>talk</i></h2>
+  <p>Whether it's an opportunity, a collaboration or just a question, my inbox is always open.</p>
+  <div class="links">
+   <button type="button" id="copy">hello@joannali.com <span id="copied" style="color:var(--soft);font-size:13px">copy</span></button>
+   <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a href="https://github.com/jxlxlxl" target="_blank" rel="noopener">GitHub ↗</a>
+   <a href="#contact" id="resume">Résumé ↗</a>
+  </div>
+  <p class="sample">The email, LinkedIn and résumé links are placeholders for now.</p>
+ </div>
+</section>
+</main>
+
+<footer>© 2026 Joanna Li · <span>thanks for stopping by</span></footer>
+
+<nav class="dots" aria-label="Sections"><a href="#home" aria-label="Home"></a><a href="#about" aria-label="About"></a><a href="#experience" aria-label="Experience"></a><a href="#awards" aria-label="Awards"></a><a href="#projects" aria-label="Projects"></a><a href="#contact" aria-label="Contact"></a></nav>
+<span class="cat" id="cat" data-px="cat" role="img" aria-label="Pixel cat"></span>
+<span class="meow" id="meow">hi!</span>
+
+<script>
+{
+/* pixel sprites: each letter is a colour key */
+const S={
+ star:["...X...","...X...","..XXX..","XXXXXXX","..XXX..","...X...","...X..."],
+ spark:["..X..","..X..","XXXXX","..X..","..X.."],
+ cloud:[".....XXXX.......","....XwwwwX.XXX..","...XwwwwwwXwwwX.","..XwwwwwwwwwwwwX",".XwwwwwwwwwwwwwX","XwwwbwwwwwwbwwwX","XwwwbwwppwwbwwwX","XwwwwwwwwwwwwwwX",".XXXXXXXXXXXXXX."],
+ face:["...XXXXXX...","..XXXXXXXX..",".XXssssssXX.",".XssssssssX.",".XsbssssbsX.",".XssssssssX.",".XspssssspX.",".XsssbbsssX.","..XssssssX..","...XXXXXX..."],
+ bun:["...X..X...","..XwXXwX..","..XwXXwX..",".XwwwwwwX.","XwwbwwbwwX","XwwwppwwwX",".XwwwwwwX.","..XXXXXX.."],
+ cat:[".X......X.","XoX....XoX","XooXXXXooX","XooooooooX","XoEooooEoX","XooopoooooX".slice(0,10),"XooooooooX","XooooooooX"],
+};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function sprite(name,main){
+ const m=S[name],h=m.length,w=m[0].length;
+ const col={X:main||'var(--ink)',w:'#ffffff',b:'#141824',p:'#f2a7b8',s:'#f3d5c0',o:'#f4f1ec',E:'#141824'};
+ if(name==='face'){col.X='#2a1f1c'}
+ if(name==='cat'){col.X='#2b2f3a'}
+ let r='';
+ m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect ${c==='E'?'class="eye" ':''}x="${x}" y="${y}" width="1.02" height="1.02" fill="${col[c]}"/>`}));
+ return `<svg class="px" viewBox="0 0 ${w} ${h}" aria-hidden="true">${r}</svg>`;
+}
+document.querySelectorAll('[data-px]').forEach(e=>{const c=e.dataset.c;e.innerHTML=sprite(e.dataset.px,c?`var(--${c})`:null)});
+
+/* pixel cursors */
+{
+ const HAM=[".XX......XX.","XppXXXXXXppX","XooooooooooX","XooEooooEooX","XwwoonnoowwX","XwwwwwwwwwwX","XwwwwwwwwwwX",".XwwwwwwwwX.","..XXXXXXXX.."];
+ const FLO=["...XXX...","..XpppX..",".XXpppXX.","XppyyyppX","XppyyyppX","XppyyyppX",".XXpppXX.","..XpppX..","...XXX..."];
+ const col={X:'#2b2f3a',p:'#ffb3c7',o:'#e9a65a',E:'#2b2f3a',w:'#fff3e2',n:'#f07a96',y:'#f6cf4f'};
+ const make=(m,k)=>{let r='';m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect x="${x*k}" y="${y*k}" width="${k}" height="${k}" fill="${(m===HAM&&c==='p')?'#f6b2a6':col[c]}"/>`}));return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${m[0].length*k}' height='${m.length*k}' shape-rendering='crispEdges'>${r}</svg>`)}")`};
+ const st=document.createElement('style');
+ st.textContent=`@media(pointer:fine){html,body{cursor:${make(HAM,2)} 2 2,auto}a,button,.cat,[role=button]{cursor:${make(FLO,3)} 13 13,pointer}input,textarea{cursor:text}}`;
+ document.head.appendChild(st);
+}
+
+/* content */
+const facts=[['grade','High school junior'],['research','Endocrinology & proteomics'],['interests','Public health, debate, art'],['languages','English, Chinese, Spanish'],['leadership','Student government treasurer']];
+document.getElementById('facts').innerHTML=facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+const jobs=[
+ ['Student Researcher, Endocrinology','Emory University','May 2026 – present · Research','#c9d6ff',['Collaborate with an Emory University professor on type 2 diabetes research','Lead the study\'s methodology, using imaging and analysis tools to curate and analyse data on markers in epithelial cells']],
+ ['Research Intern, Proteomics','University of Delaware','Summer 2026 · Internship','#bfe3cf',['Supported a PhD researcher\'s proteomics project in a university lab','Performed and assisted with experiments including gel electrophoresis and mass spectrometry']],
+ ['HEIDE Program Participant','Delaware Division of Public Health','Summer 2026 · 3-week program','#f6dfa0',['Completed an intensive public health program with the state public health department','Led a team presentation on the socioeconomic and social determinants of health that affect access to care, delivered to a panel of department scientists']],
+ ['Treasurer','Student Government','2024 – present · Leadership','#dccdf8',['Elected to three consecutive roles: Class Representative (freshman), Secretary (sophomore) and Treasurer (junior)','Helped raise over $250 for mental health and homelessness organisations']],
+ ['Competitor','Speech & Debate Team','Competition','#f7c9d4',['The only student in my state to qualify for NCFL Nationals, earned by winning at the state tournament']],
+ ['Volunteer Art & Chinese Instructor','Community Volunteering','Volunteer','#c9e7f2',['Teach children clay modelling, painting and other art techniques','Tutor children in Chinese language skills']],
+];
+document.getElementById('jobs').innerHTML=jobs.map(([t,o,m,c,l])=>`<article class="job"><div class="jh"><span class="mark" style="background:${c}">${o.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,2)}</span><div><h3>${t}</h3><div class="org">${o}</div></div></div><div class="meta">${m}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const projs=[
+ ['Study Buddy','A focus timer with a pixel bunny that grows as you study. Finish sessions to earn carrots and cookies, then feed your buddy and watch it level up.',['HTML','CSS','JavaScript'],'#c9d6ff','bun','https://claude.ai/artifact/JRMawsC5ZP5LKcAnTSYKgK','https://github.com/jxlxlxl/study-buddy'],
+];
+document.getElementById('projs').innerHTML=projs.map(([t,d,c,bg,ic,u,gh])=>`<article class="proj"><div class="thumb" style="background:color-mix(in srgb,${bg} 45%,transparent)">${sprite(ic,'#2b2f3a')}</div><div class="pb"><h3>${t}</h3><p>${d}</p><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div><div class="plinks"><a href="${u}" target="_blank" rel="noopener">Try it ↗</a><a href="${gh}" target="_blank" rel="noopener">Code on GitHub ↗</a></div></div></article>`).join('')+`<div class="proj soon"><div class="pb"><h3>More on the way</h3><p>I'm always building something new. Check back soon, or follow along on GitHub.</p></div></div>`;
+
+const awards=[
+ ['2nd place','BPA National Leadership Conference','2023'],
+ ['1st place','BPA State Leadership Conference','2024'],
+ ['2nd place','Speech & Debate State Championship','2025'],
+ ['Language honour','Certificate of Multiliteracy in Chinese','2023'],
+ ['Language honour','Certificate of Multiliteracy in Spanish','2026'],
+];
+document.getElementById('awards-list').innerHTML=awards.sort((a,b)=>b[2]-a[2]).map(([p,t,y])=>`<li><span class="yr">${y}</span><span class="aw"><b>${t}</b><small>${p}</small></span></li>`).join('');
+
+/* carousel */
+const tr=document.getElementById('jobs');
+const step=d=>tr.scrollBy({left:d*(tr.firstElementChild.offsetWidth+18),behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* side dots */
+const dl=[...document.querySelectorAll('.dots a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+
+/* cat */
+const meow=document.getElementById('meow');const lines=['hi!','meow','thanks for visiting','*purrs*'];let mi=0;
+document.getElementById('cat').addEventListener('click',()=>{meow.textContent=lines[mi++%lines.length];meow.classList.add('show');clearTimeout(meow.t);meow.t=setTimeout(()=>meow.classList.remove('show'),1600)});
+
+/* copy */
+document.getElementById('copy').addEventListener('click',async()=>{const l=document.getElementById('copied');try{await navigator.clipboard.writeText('hello@joannali.com');l.textContent='copied!'}catch{l.textContent='select to copy'}setTimeout(()=>l.textContent='copy',1800)});
+document.getElementById('resume').addEventListener('click',e=>e.preventDefault());
+
+/* background: drifting grid that bends around a gravity well, plus stars */
+const cv=document.getElementById('sky'),g=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,stars=[],gridC,starC,mx=null,my=null,wx=0,wy=0,t=0,scrollV=0,lastS=scrollY,off=0;
+function colors(){const p=document.createElement('i');p.style.color='var(--grid)';document.body.appendChild(p);gridC=getComputedStyle(p).color;p.style.color='var(--ink)';starC=getComputedStyle(p).color;p.remove()}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ const pal=['#9db4ff','#f2cd6e','#93cfae','#c4adf3','#ffb3c7'];stars=Array.from({length:Math.round(W*H/8000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.4,p:Math.random()*6.28,v:Math.random()*.15+.03,c:Math.random()<.35?pal[Math.random()*5|0]:null,sq:Math.random()<.25}))}
+colors();size();
+addEventListener('resize',size);
+new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',colors);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointerleave',()=>{mx=null});
+addEventListener('scroll',()=>{scrollV+=(scrollY-lastS)*.25;lastS=scrollY},{passive:true});
+const cell=52;
+function warp(x,y){
+ /* gentle lens curve toward edges */
+ const cx=W/2,cy=H/2,dx=(x-cx)/W,dy=(y-cy)/H,k=1+.18*(dx*dx+dy*dy);
+ x=cx+(x-cx)*k;y=cy+(y-cy)*k;
+ /* gravity well */
+ const ex=wx-x,ey=wy-y,d2=ex*ex+ey*ey,f=Math.exp(-d2/(2*170*170))*.55;
+ return [x+ex*f,y+ey*f];
+}
+function frame(){
+ t+=.016;scrollV*=.9;off=(off+.25+scrollV)%cell;if(off<0)off+=cell;
+ /* well follows the cursor, or wanders slowly on its own */
+ const tx=mx??W*(.5+.32*Math.sin(t*.21)),ty=my??H*(.55+.25*Math.sin(t*.17+1));
+ wx+=(tx-wx)*.05;wy+=(ty-wy)*.05;
+ g.clearRect(0,0,W,H);
+ /* two soft colour glows drifting slowly */
+ const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+ [[.25+.12*Math.sin(t*.07),.3+.1*Math.cos(t*.09),'143,166,255'],[.78+.1*Math.cos(t*.06),.7+.12*Math.sin(t*.08),'196,173,243'],[.6+.15*Math.sin(t*.05+2),.15+.08*Math.cos(t*.1),'147,207,174']].forEach(([a,b,c])=>{const R=Math.max(W,H)*.45,x=a*W,y=b*H,q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,`rgba(${c},${dark?.16:.22})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(0,0,W,H)});
+ g.strokeStyle=gridC;g.lineWidth=1;
+ const cols=Math.ceil(W/cell)+3,rows=Math.ceil(H/cell)+3;
+ for(let i=0;i<cols;i++){const x=(i-1)*cell;g.globalAlpha=.16;g.beginPath();for(let j=0;j<=rows*2;j++){const[a,b]=warp(x,(j/2-1)*cell+off);j?g.lineTo(a,b):g.moveTo(a,b)}g.stroke()}
+ for(let j=0;j<rows;j++){const y=(j-1)*cell+off;g.globalAlpha=.16;g.beginPath();for(let i=0;i<=cols*2;i++){const[a,b]=warp((i/2-1)*cell,y);i?g.lineTo(a,b):g.moveTo(a,b)}g.stroke()}
+ /* glow at the well */
+ const gr=g.createRadialGradient(wx,wy,0,wx,wy,220);gr.addColorStop(0,gridC.replace('rgb','rgba').replace(')',',.10)'));gr.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=1;g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle=starC;
+ for(const s of stars){s.y-=s.v+scrollV*.05;if(s.y<-4)s.y=H+4;if(s.y>H+4)s.y=-4;g.globalAlpha=(s.c?.45:.2)+.4*(.5+.5*Math.sin(t*1.3+s.p));g.fillStyle=s.c||starC;if(s.sq){const z=s.r*2.4;g.fillRect(s.x-z/2,s.y-z/2,z,z)}else{g.beginPath();g.arc(s.x,s.y,s.r,0,6.283);g.fill()}}
+ g.globalAlpha=1;
+ if(!still)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
